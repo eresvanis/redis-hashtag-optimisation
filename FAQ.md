@@ -4,7 +4,7 @@
 
 ### What is this benchmark about?
 
-This benchmark demonstrates the performance impact of hash tag optimization in Redis Cluster, introduced in Redis 7.4. It shows how proper pattern usage can result in 1000-3000x performance improvements for KEYS and SCAN commands.
+This benchmark demonstrates the performance impact of hash tag optimization in Redis Cluster, introduced in Redis 8.0. It shows how proper pattern usage can result in 1000-3000x performance improvements for KEYS and SCAN commands.
 
 ### Do I need this if I'm not using Redis Cluster?
 
@@ -57,7 +57,7 @@ Hash tags can contain any characters except `}`:
 
 ### Why is Redis 7.2 slow even with optimized patterns?
 
-Redis 7.2 doesn't have the hash tag optimization, so it must scan all nodes regardless of pattern structure. The optimization was introduced in Redis 7.4.
+Redis 7.2 doesn't have the hash tag optimization, so it must scan all nodes regardless of pattern structure. The optimization was introduced in Redis 8.0.
 
 ### Will upgrading to Redis 8.4 automatically make my queries faster?
 
@@ -178,11 +178,11 @@ If you:
 - Have performance issues with these commands
 - Can restructure your keys to use optimized patterns
 
-Then yes, upgrading to Redis 7.4+ and optimizing patterns can provide significant benefits.
+Then yes, upgrading to Redis 8.0+ and optimizing patterns can provide significant benefits.
 
 ### How do I migrate without downtime?
 
-1. Set up new Redis 7.4+ cluster
+1. Set up new Redis 8.0+ cluster
 2. Dual-write to both clusters
 3. Migrate data with optimized key structure
 4. Switch reads to new cluster

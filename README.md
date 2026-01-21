@@ -1,12 +1,12 @@
 # Redis Cluster Hash Tag Optimization Benchmark
 
-Benchmark suite demonstrating the performance impact of hash tag optimization in Redis Cluster (introduced in Redis 7.4).
+Benchmark suite demonstrating the performance impact of hash tag optimization in Redis Cluster (introduced in Redis 8.0).
 
 ## Overview
 
 This repository helps you benchmark Redis Cluster performance, specifically focusing on how hash tag patterns affect KEYS and SCAN command performance.
 
-**Key Finding**: Proper hash tag pattern usage can result in **1000-3000x performance improvements** in Redis 7.4+.
+**Key Finding**: Proper hash tag pattern usage can result in **1000-3000x performance improvements** in Redis 8.0+.
 
 ### What You'll Learn
 
@@ -15,7 +15,7 @@ This repository helps you benchmark Redis Cluster performance, specifically focu
 - How to structure your Redis keys for optimal cluster performance
 - Real-world performance metrics with millions of keys
 
-### The Optimization (Redis 7.4+)
+### The Optimization (Redis 8.0+)
 
 **✅ Optimized Pattern** (no wildcard before hash tag):
 ```
@@ -226,7 +226,7 @@ Based on these benchmarks, follow these rules:
 
 - Place hash tags before wildcards: `{user_id}:*`
 - Use specific prefixes: `app:region:{user_id}:*`
-- Upgrade to Redis 7.4+ for optimization benefits
+- Upgrade to Redis 8.0+ for optimization benefits
 - Structure keys to enable hash tag optimization
 
 ### ❌ DON'T
@@ -270,7 +270,7 @@ Based on these benchmarks, follow these rules:
 4. Results merged and filtered
 5. **Result**: 7-14 seconds for 5M keys
 
-### With Optimization (Redis 7.4+ and good patterns)
+### With Optimization (Redis 8.0+ and good patterns)
 
 1. Client sends SCAN/KEYS request with `{user_12345}`
 2. Redis calculates: `CRC16("user_12345") % 16384 = slot_number`

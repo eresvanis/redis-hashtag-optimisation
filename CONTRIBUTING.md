@@ -80,7 +80,7 @@ bash scripts/down.sh
 
 We especially welcome contributions in these areas:
 
-- **Additional Redis versions**: Support for Redis 7.4, 8.0, etc.
+- **Additional Redis versions**: Support for Redis 8.0, 8.0, etc.
 - **More realistic workloads**: Different key patterns, data sizes
 - **Performance analysis**: Graphs, charts, detailed analysis
 - **Documentation**: Tutorials, examples, use cases
