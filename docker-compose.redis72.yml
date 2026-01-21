@@ -1,0 +1,46 @@
+services:
+  r72-7000:
+    image: redis:7.2.6
+    command: >
+      redis-server
+      --port 7000
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly no
+      --save ""
+      --protected-mode no
+      --bind 0.0.0.0
+    ports:
+      - "7000:7000"
+      - "17000:17000"
+  r72-7001:
+    image: redis:7.2.6
+    command: >
+      redis-server
+      --port 7001
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly no
+      --save ""
+      --protected-mode no
+      --bind 0.0.0.0
+    ports:
+      - "7001:7001"
+      - "17001:17001"
+  r72-7002:
+    image: redis:7.2.6
+    command: >
+      redis-server
+      --port 7002
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly no
+      --save ""
+      --protected-mode no
+      --bind 0.0.0.0
+    ports:
+      - "7002:7002"
+      - "17002:17002"

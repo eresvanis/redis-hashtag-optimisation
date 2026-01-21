@@ -1,0 +1,46 @@
+services:
+  r84-7100:
+    image: redis:8.4.0
+    command: >
+      redis-server
+      --port 7100
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly no
+      --save ""
+      --protected-mode no
+      --bind 0.0.0.0
+    ports:
+      - "7100:7100"
+      - "17100:17100"
+  r84-7101:
+    image: redis:8.4.0
+    command: >
+      redis-server
+      --port 7101
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly no
+      --save ""
+      --protected-mode no
+      --bind 0.0.0.0
+    ports:
+      - "7101:7101"
+      - "17101:17101"
+  r84-7102:
+    image: redis:8.4.0
+    command: >
+      redis-server
+      --port 7102
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly no
+      --save ""
+      --protected-mode no
+      --bind 0.0.0.0
+    ports:
+      - "7102:7102"
+      - "17102:17102"
