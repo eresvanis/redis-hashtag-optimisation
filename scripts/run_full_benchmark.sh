@@ -6,8 +6,8 @@
 set -e
 
 echo "Getting container IPs..."
-IP_7000=$(docker inspect blogs-r72-7000-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
-IP_7100=$(docker inspect blogs-r84-7100-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+IP_7000=$(docker inspect redis-hashtag-optimisation-r72-7000-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+IP_7100=$(docker inspect redis-hashtag-optimisation-r84-7100-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
 
 echo "Redis 7.2 cluster IP: $IP_7000"
 echo "Redis 8.4 cluster IP: $IP_7100"
@@ -28,12 +28,12 @@ echo ""
 
 # Flush databases
 echo "Flushing all databases..."
-docker exec blogs-r72-7000-1 redis-cli -p 7000 FLUSHALL > /dev/null
-docker exec blogs-r72-7001-1 redis-cli -p 7001 FLUSHALL > /dev/null
-docker exec blogs-r72-7002-1 redis-cli -p 7002 FLUSHALL > /dev/null
-docker exec blogs-r84-7100-1 redis-cli -p 7100 FLUSHALL > /dev/null
-docker exec blogs-r84-7101-1 redis-cli -p 7101 FLUSHALL > /dev/null
-docker exec blogs-r84-7102-1 redis-cli -p 7102 FLUSHALL > /dev/null
+docker exec redis-hashtag-optimisation-r72-7000-1 redis-cli -p 7000 FLUSHALL > /dev/null
+docker exec redis-hashtag-optimisation-r72-7001-1 redis-cli -p 7001 FLUSHALL > /dev/null
+docker exec redis-hashtag-optimisation-r72-7002-1 redis-cli -p 7002 FLUSHALL > /dev/null
+docker exec redis-hashtag-optimisation-r84-7100-1 redis-cli -p 7100 FLUSHALL > /dev/null
+docker exec redis-hashtag-optimisation-r84-7101-1 redis-cli -p 7101 FLUSHALL > /dev/null
+docker exec redis-hashtag-optimisation-r84-7102-1 redis-cli -p 7102 FLUSHALL > /dev/null
 echo "Done!"
 echo ""
 

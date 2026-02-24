@@ -144,7 +144,7 @@ Yes, the optimization works with any pattern as long as there's no wildcard befo
 ### The benchmark fails with "connection refused"
 
 Make sure:
-1. Clusters are running: `docker ps | grep blogs`
+1. Clusters are running: `docker ps | grep redis-hashtag-optimisation`
 2. Clusters are initialized: `bash scripts/create_clusters.sh`
 3. Wait a few seconds after starting: `sleep 5`
 
@@ -160,14 +160,14 @@ bash scripts/create_clusters.sh
 Check:
 1. You're testing Redis 8.4 (not 7.2)
 2. The patterns are correct (check script output)
-3. Data is loaded correctly: `docker exec blogs-r84-7100-1 redis-cli -p 7100 dbsize`
+3. Data is loaded correctly: `docker exec redis-hashtag-optimisation-r84-7100-1 redis-cli -p 7100 dbsize`
 
 ### Docker containers keep crashing
 
 Check:
 1. Docker has enough memory (4GB+ recommended)
 2. No port conflicts: `lsof -i :7000-7102`
-3. Docker logs: `docker logs blogs-r72-7000-1`
+3. Docker logs: `docker logs redis-hashtag-optimisation-r72-7000-1`
 
 ## Migration Questions
 

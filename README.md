@@ -83,8 +83,8 @@ This starts:
 
 ```bash
 # Get container IPs
-IP_7000=$(docker inspect blogs-r72-7000-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
-IP_7100=$(docker inspect blogs-r84-7100-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+IP_7000=$(docker inspect redis-hashtag-optimisation-r72-7000-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+IP_7100=$(docker inspect redis-hashtag-optimisation-r84-7100-1 --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
 
 # Load 5M keys into Redis 7.2
 bash scripts/run_in_network.sh scripts/load_data.py \
@@ -190,7 +190,7 @@ Results include:
 
 ```bash
 # Remove old containers
-docker ps -a | grep blogs | awk '{print $1}' | xargs docker rm -f
+docker ps -a | grep redis-hashtag-optimisation | awk '{print $1}' | xargs docker rm -f
 
 # Clean up networks
 docker network prune -f
@@ -203,19 +203,19 @@ bash scripts/up.sh
 
 ```bash
 # Check container status
-docker ps | grep blogs
+docker ps | grep redis-hashtag-optimisation
 
 # Check logs
-docker logs blogs-r72-7000-1
-docker logs blogs-r84-7100-1
+docker logs redis-hashtag-optimisation-r72-7000-1
+docker logs redis-hashtag-optimisation-r84-7100-1
 ```
 
 ### Connection errors
 
 ```bash
 # Verify cluster health
-docker exec blogs-r72-7000-1 redis-cli -p 7000 cluster info
-docker exec blogs-r84-7100-1 redis-cli -p 7100 cluster info
+docker exec redis-hashtag-optimisation-r72-7000-1 redis-cli -p 7000 cluster info
+docker exec redis-hashtag-optimisation-r84-7100-1 redis-cli -p 7100 cluster info
 ```
 
 ## Best Practices for Redis Cluster

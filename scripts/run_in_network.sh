@@ -6,7 +6,7 @@ SCRIPT=$1
 shift  # Remove first argument, rest are script arguments
 
 # Get the network name
-NETWORK=$(docker inspect blogs-r72-7000-1 --format='{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+NETWORK=$(docker inspect redis-hashtag-optimisation-r72-7000-1 --format='{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}')
 
 # Run Python script in a temporary container on the same network
 docker run --rm -i \
