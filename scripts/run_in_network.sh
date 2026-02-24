@@ -14,5 +14,5 @@ docker run --rm -i \
   -v "$(pwd):/workspace" \
   -w /workspace \
   python:3.11-slim \
-  bash -c "pip install -q redis>=5.0.0 && python $SCRIPT $*"
+  bash -c "pip install -q --root-user-action=ignore redis>=5.0.0 && python $SCRIPT $*"
 
